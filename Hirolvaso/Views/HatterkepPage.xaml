@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Hirolvaso.ViewModels"
+             x:Class="Hirolvaso.Views.HatterkepPage"
+             Shell.NavBarIsVisible="False"
+             Title="Háttérkép">
+    <ContentPage.BindingContext>
+        <vm:HatterkepViewModel/>
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="Background" Value="Gray"/>
+            <Setter Property="Opacity" Value="0.75"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid>
+        <Image Source="{Binding ImageLink}" Aspect="AspectFill" />
+        <Label Text="Kvíz" TextDecorations="Underline"
+               VerticalOptions="Start" HorizontalOptions="Start">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding OpenQuizCommand}"/>
+            </Label.GestureRecognizers>
+        </Label>
+        <Label Text="{Binding Copyright}" VerticalOptions="End" HorizontalOptions="End"/>
+    </Grid>
+</ContentPage>
